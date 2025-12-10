@@ -1,0 +1,334 @@
+<!--
+HostelMate — FretBox-inspired Frontend
+Single-file HTML prototype inspired by https://www.fretbox.in/ (original design and content NOT copied — layout and structure are reimagined for a hostel management product)
+Features in this version:
+- Modern landing page: hero with stats, features, CTA, testimonials, gallery
+- Navbar with Login & Registration buttons (open modals)
+- Role-based login/register (Admin / Student / Staff) using same localStorage demo state
+- Preserves previous hostel management dashboard functionality (login -> role dashboards)
+- Gallery section with attractive images
+
+Notes:
+- This is a frontend-only prototype. For production, integrate with a secure backend.
+- Save as index.html and open in a browser.
+-->
+
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HostelMate — Modern Hostel Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Noto Sans Bengali',sans-serif}
+    .glass{background:rgba(255,255,255,0.85);backdrop-filter:blur(6px)}
+    .hero-cta{background:linear-gradient(90deg,#0ea5e9,#7c3aed)}
+    .testimonial{min-height:120px}
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-50 to-sky-50 min-h-screen text-slate-800">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop" alt="logo" class="w-12 h-12 rounded-lg object-cover"/>
+        <div>
+          <div class="text-xl font-bold">HostelMate</div>
+          <div class="text-xs text-slate-500">Smart hostel management for modern campuses</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-4">
+        <a href="#features" class="text-sm hover:underline">Features</a>
+        <a href="#gallery" class="text-sm hover:underline">Gallery</a>
+        <a href="#testimonials" class="text-sm hover:underline">Testimonials</a>
+        <button id="navLoginBtn" class="px-3 py-1 bg-sky-600 text-white rounded text-sm">লগইন</button>
+        <button id="navRegisterBtn" class="px-3 py-1 bg-emerald-600 text-white rounded text-sm">রেজিস্ট্রেশন</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-bold mb-3">Transforming Hostel Management</h1>
+      <p class="text-slate-600 mb-6">একটি আধুনিক, পুরো-বিশিষ্ট হোস্টেল ম্যানেজমেন্ট প্ল্যাটফর্ম — রুম অ্যালটমেন্ট, ফি, মিল, উপস্থিতি, কমপ্লেইন ম্যানেজমেন্ট সব এক জায়গায়।</p>
+      <div class="flex gap-3 mb-6">
+        <button id="heroGetDemo" class="px-5 py-3 hero-cta text-white rounded shadow">Get Demo</button>
+        <a href="#gallery" class="px-5 py-3 border rounded text-sm">View Gallery</a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="p-4 bg-white rounded shadow text-center">
+          <div class="text-sm text-slate-500">Campuses</div>
+          <div class="text-2xl font-bold">55+</div>
+        </div>
+        <div class="p-4 bg-white rounded shadow text-center">
+          <div class="text-sm text-slate-500">Residents</div>
+          <div class="text-2xl font-bold">80K+</div>
+        </div>
+        <div class="p-4 bg-white rounded shadow text-center">
+          <div class="text-sm text-slate-500">Admins</div>
+          <div class="text-2xl font-bold">600+</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass p-4 rounded-lg shadow">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop" alt="Hostel building" class="w-full h-64 object-cover rounded"/>
+      <div class="mt-3">
+        <div class="text-sm text-slate-600">Why choose HostelMate?</div>
+        <ul class="list-disc ml-5 mt-2 text-sm text-slate-700">
+          <li>Real-time occupancy & attendance</li>
+          <li>Automated billing & fee tracking</li>
+          <li>Mess & meal management</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="max-w-7xl mx-auto px-6 py-8">
+    <h2 class="text-2xl font-semibold mb-4">Everything your hostel needs</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="p-4 bg-white rounded shadow">
+        <div class="font-semibold">Room & Bed Allotment</div>
+        <div class="text-sm text-slate-600 mt-2">Assign rooms, track vacancies and bed-wise rent easily.</div>
+      </div>
+      <div class="p-4 bg-white rounded shadow">
+        <div class="font-semibold">Fee Management</div>
+        <div class="text-sm text-slate-600 mt-2">Monthly billing, paid/due indicators, export reports.</div>
+      </div>
+      <div class="p-4 bg-white rounded shadow">
+        <div class="font-semibold">Complaints & Maintenance</div>
+        <div class="text-sm text-slate-600 mt-2">Students post issues, staff resolve and status visible to all.</div>
+      </div>
+      <div class="p-4 bg-white rounded shadow">
+        <div class="font-semibold">Attendance & Access</div>
+        <div class="text-sm text-slate-600 mt-2">Track late entries, gate access and generate audit-ready logs.</div>
+      </div>
+      <div class="p-4 bg-white rounded shadow">
+        <div class="font-semibold">Mess & Meal Tracking</div>
+        <div class="text-sm text-slate-600 mt-2">Record daily meals, calculate per-meal cost and monthly statements.</div>
+      </div>
+      <div class="p-4 bg-white rounded shadow">
+        <div class="font-semibold">Student App</div>
+        <div class="text-sm text-slate-600 mt-2">Students request leaves, view notices and check payment status.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD / LOGIN AREA -->
+  <section class="max-w-7xl mx-auto px-6 py-8">
+    <div id="appArea" class="grid md:grid-cols-3 gap-6">
+      <!-- Left: login box (keeps earlier functionality) -->
+      <div class="col-span-1 glass p-4 rounded shadow">
+        <h3 class="font-semibold mb-3">পোর্টাল লগইন</h3>
+        <form id="loginFormCompact" class="space-y-3">
+          <input id="loginEmailC" type="email" placeholder="ইমেইল" class="w-full px-3 py-2 border rounded" required />
+          <input id="loginPasswordC" type="password" placeholder="পাসওয়ার্ড" class="w-full px-3 py-2 border rounded" required />
+          <select id="loginRoleC" class="w-full px-3 py-2 border rounded">
+            <option value="">রোল সিলেক্ট করুন</option>
+            <option value="admin">অ্যাডমিন</option>
+            <option value="student">ছাত্র</option>
+            <option value="staff">স্টাফ</option>
+          </select>
+          <div class="flex gap-2"><button id="loginCompactBtn" class="px-3 py-2 bg-sky-600 text-white rounded">লগইন</button><button id="openRegisterBtn2" class="px-3 py-2 bg-emerald-600 text-white rounded">রেজিস্ট্রেশন</button></div>
+          <div id="loginMsgC" class="text-sm text-red-600"></div>
+        </form>
+      </div>
+
+      <!-- Middle: stats / quick links -->
+      <div class="col-span-2 grid grid-cols-2 gap-4">
+        <div class="glass p-4 rounded shadow">
+          <div class="text-sm text-slate-600">Daily Meals</div>
+          <div id="todayMealsWidget" class="text-2xl font-bold mt-2">0</div>
+        </div>
+        <div class="glass p-4 rounded shadow">
+          <div class="text-sm text-slate-600">Pending Complaints</div>
+          <div id="pendingIssuesWidget" class="text-2xl font-bold mt-2">0</div>
+        </div>
+        <div class="glass p-4 rounded shadow">
+          <div class="text-sm text-slate-600">Vacant Beds</div>
+          <div id="vacantBedsWidget" class="text-2xl font-bold mt-2">0</div>
+        </div>
+        <div class="glass p-4 rounded shadow">
+          <div class="text-sm text-slate-600">Today's Expense</div>
+          <div id="todayExpenseWidget" class="text-2xl font-bold mt-2">৳0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="max-w-7xl mx-auto px-6 py-8">
+    <h2 class="text-2xl font-semibold mb-4">Trusted By Campuses</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="p-4 bg-white rounded shadow testimonial">“HostelMate made our operations smooth — admins love it.”<div class="mt-3 text-sm text-slate-500">— Warden, University</div></div>
+      <div class="p-4 bg-white rounded shadow testimonial">“Mess billing and attendance reporting are now a breeze.”<div class="mt-3 text-sm text-slate-500">— Hostel Admin</div></div>
+      <div class="p-4 bg-white rounded shadow testimonial">“Students can file complaints and track fixes transparently.”<div class="mt-3 text-sm text-slate-500">— Student Representative</div></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="max-w-7xl mx-auto px-6 py-8">
+    <h2 class="text-2xl font-semibold mb-4">Gallery</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" alt="Room Photo" class="w-full h-48 object-cover rounded shadow" />
+      <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267" alt="Students" class="w-full h-48 object-cover rounded shadow" />
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Dining" class="w-full h-48 object-cover rounded shadow" />
+      <img src="https://images.unsplash.com/photo-1505852679233-d9fd70aff56d" alt="Study Area" class="w-full h-48 object-cover rounded shadow" />
+      <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d" alt="Corridor" class="w-full h-48 object-cover rounded shadow" />
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4" alt="Building" class="w-full h-48 object-cover rounded shadow" />
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white mt-8">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center text-sm text-slate-600">
+      <div>© <strong>HostelMate</strong> — Designed for modern hostels</div>
+      <div>Contact: admin@hostelmate.local</div>
+    </div>
+  </footer>
+
+  <!-- LOGIN / REGISTER MODALS and existing app logic (preserves previous state & dashboards) -->
+  <div id="modals"></div>
+
+<script>
+// --- Reuse previous persistence + role-login logic, adapted for landing page inputs ---
+const STORAGE_KEY = 'hostel_demo_v2';
+let state = loadState() || getInitialState();
+let currentUser = null;
+
+function getInitialState(){
+  const today = new Date().toISOString().slice(0,10);
+  return {
+    users: [
+      { id:'U_admin', name:'Admin User', email:'admin@hostel.com', password:'admin123', role:'admin' },
+      { id:'U_stud1', name:'Student One', email:'student1@hostel.com', password:'student123', role:'student', studentId:'S1' },
+      { id:'U_staff1', name:'Staff One', email:'staff1@hostel.com', password:'staff123', role:'staff' }
+    ],
+    rooms: [ { id:'R101', area:'Dhaka Central', beds:4, rentPerBed:3500 }, { id:'R102', area:'Dhaka Central', beds:3, rentPerBed:3200 } ],
+    students: [ { id:'S1', name:'আরিফ', roomId:'R101', joined: today, payments: [], meals: {} } ],
+    staff: [ { id:'ST1', name:'Staff One', roleDesc:'Kitchen' } ],
+    issues: [],
+    notices: ['আগামী শনিবার আবাসিক সভা সকাল ১০টায়'],
+    mealsLedger: {},
+    dailyCost: {}
+  };
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function loadState(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e){ return null; } }
+function uid(p='ID'){ return p + Math.random().toString(36).slice(2,9); }
+
+// --- Landing page widget renderers ---
+function updateLandingWidgets(){
+  const today = new Date().toISOString().slice(0,10);
+  const meals = state.mealsLedger[today] || {};
+  const totalMeals = Object.values(meals).reduce((a,m)=>a+((m.breakfast||0)+(m.lunch||0)+(m.dinner||0)),0);
+  const pending = state.issues.filter(i=>!i.resolved).length;
+  const beds = state.rooms.reduce((a,r)=>a + (r.beds||0),0);
+  const occupied = state.students.length;
+  const vacant = Math.max(0, beds - occupied);
+  q('#todayMealsWidget').textContent = totalMeals;
+  q('#pendingIssuesWidget').textContent = pending;
+  q('#vacantBedsWidget').textContent = vacant;
+  q('#todayExpenseWidget').textContent = '৳' + (state.dailyCost[today]?.totalCost || 0);
+}
+
+// --- Modal utilities ---
+function openModal(html){ const root = q('#modals'); const overlay = document.createElement('div'); overlay.className='fixed inset-0 bg-black/40 flex items-center justify-center'; overlay.innerHTML = `<div class="bg-white w-full max-w-lg p-5 rounded">${html}</div>`; root.appendChild(overlay); return overlay; }
+function closeModal(el){ el.remove(); }
+
+// --- Login / Register flows (landing page) ---
+q('#navLoginBtn').addEventListener('click', ()=> openLoginModal());
+q('#navRegisterBtn').addEventListener('click', ()=> openRegisterModal());
+q('#openRegisterBtn2').addEventListener('click', ()=> openRegisterModal());
+q('#heroGetDemo').addEventListener('click', ()=> openLoginModal());
+
+function openLoginModal(){ const modal = openModal(`
+  <h3 class="font-semibold mb-2">লগইন</h3>
+  <div class="space-y-2">
+    <input id="m_loginEmail" class="w-full px-3 py-2 border rounded" placeholder="ইমেইল" />
+    <input id="m_loginPass" class="w-full px-3 py-2 border rounded" type="password" placeholder="পাসওয়ার্ড" />
+    <select id="m_loginRole" class="w-full px-3 py-2 border rounded"><option value="">রোল সিলেক্ট করুন</option><option value="admin">অ্যাডমিন</option><option value="student">ছাত্র</option><option value="staff">স্টাফ</option></select>
+    <div class="flex justify-end gap-2 mt-3"><button id="m_cancel" class="px-3 py-1 bg-gray-200 rounded">Cancel</button><button id="m_submit" class="px-3 py-1 bg-sky-600 text-white rounded">Login</button></div>
+    <div id="m_msg" class="text-sm text-red-600 mt-2"></div>
+  </div>
+`);
+  modal.querySelector('#m_cancel').onclick = ()=> closeModal(modal);
+  modal.querySelector('#m_submit').onclick = ()=>{
+    const email = modal.querySelector('#m_loginEmail').value.trim(); const pass = modal.querySelector('#m_loginPass').value; const role = modal.querySelector('#m_loginRole').value; const msg = modal.querySelector('#m_msg'); msg.textContent='';
+    if(!email || !pass || !role){ msg.textContent='সব ঘর পূরণ করুন'; return; }
+    const u = state.users.find(x=>x.email.toLowerCase()===email.toLowerCase() && x.role===role);
+    if(!u || u.password !== pass){ msg.textContent='ইমেইল/পাসওয়ার্ড/রোল মিলছে না'; return; }
+    currentUser = { id:u.id, name:u.name, role:u.role, email:u.email }; saveState(); closeModal(modal); alert('Login successful — open dashboard from console (demo)'); renderDashboardForRole(u.role);
+  };
+}
+
+function openRegisterModal(){ const modal = openModal(`
+  <h3 class="font-semibold mb-2">নতুন রেজিস্ট্রেশন</h3>
+  <div class="space-y-2">
+    <input id="r_name" class="w-full px-3 py-2 border rounded" placeholder="পূর্ণ নাম" />
+    <input id="r_email" class="w-full px-3 py-2 border rounded" placeholder="ইমেইল" />
+    <input id="r_pass" class="w-full px-3 py-2 border rounded" type="password" placeholder="পাসওয়ার্ড" />
+    <select id="r_role" class="w-full px-3 py-2 border rounded"><option value="">রোল সিলেক্ট করুন</option><option value="student">ছাত্র</option><option value="staff">স্টাফ</option></select>
+    <div class="flex justify-end gap-2 mt-3"><button id="r_cancel" class="px-3 py-1 bg-gray-200 rounded">Cancel</button><button id="r_save" class="px-3 py-1 bg-emerald-600 text-white rounded">Register</button></div>
+  </div>
+`);
+  modal.querySelector('#r_cancel').onclick = ()=> closeModal(modal);
+  modal.querySelector('#r_save').onclick = ()=>{
+    const name = modal.querySelector('#r_name').value.trim(); const email = modal.querySelector('#r_email').value.trim(); const pass = modal.querySelector('#r_pass').value; const role = modal.querySelector('#r_role').value;
+    if(!name || !email || !pass || !role){ alert('সব ঘর পূরণ করুন'); return; }
+    if(state.users.find(u=>u.email.toLowerCase()===email.toLowerCase())){ alert('ইমেইল ইতিমধ্যে আছে'); return; }
+    const newUser = { id: uid('U'), name, email, password: pass, role };
+    state.users.push(newUser);
+    if(role==='student'){ const sid = uid('S'); state.students.push({ id: sid, name, roomId: state.rooms[0]?.id||'', joined: new Date().toISOString().slice(0,10), payments:[], meals:{} }); newUser.studentId = sid; }
+    saveState(); alert('রেজিস্ট্রেশন সম্পন্ন — এখন লগইন করুন'); closeModal(modal);
+  };
+}
+
+// --- Dashboard renderers (simple alert/demo) ---
+function renderDashboardForRole(role){ if(role==='admin') alert('Open admin dashboard — demo'); else if(role==='student') alert('Open student dashboard — demo'); else if(role==='staff') alert('Open staff dashboard — demo'); }
+
+// --- Wire up compact login on page ---
+q('#loginFormCompact').addEventListener('submit', (e)=>{ e.preventDefault(); const email=q('#loginEmailC').value.trim(); const pass=q('#loginPasswordC').value; const role=q('#loginRoleC').value; const msg=q('#loginMsgC'); msg.textContent=''; if(!email||!pass||!role){ msg.textContent='সব ঘর পূরণ করুন'; return; } const u = state.users.find(x=>x.email.toLowerCase()===email.toLowerCase() && x.role===role); if(!u||u.password!==pass){ msg.textContent='ইমেইল/পাসওয়ার্ড/রোল মিলছে না'; return; } currentUser={id:u.id,name:u.name,role:u.role,email:u.email}; saveState(); renderDashboardForRole(u.role); });
+
+// initial widgets
+updateLandingWidgets();
+
+</script>
+<footer class="mt-16 bg-gray-900 text-gray-300 py-10">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+    <div>
+      <h3 class="text-lg font-semibold mb-3">HostelMate</h3>
+      <p class="text-sm leading-6">একটি সম্পূর্ণ ডিজিটাল হোস্টেল ম্যানেজমেন্ট সিস্টেম — রুম, মিল, পেমেন্ট, নোটিশ, সমস্যা ব্যবস্থাপনা সব এক জায়গায়।</p>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#home" class="hover:text-white">Home</a></li>
+        <li><a href="#gallery" class="hover:text-white">Gallery</a></li>
+        <li><a href="#login" class="hover:text-white">Login</a></li>
+        <li><a href="#register" class="hover:text-white">Register</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold mb-3">Contact</h3>
+      <ul class="text-sm space-y-2">
+        <li>Email: support@hostelmate.com</li>
+        <li>Phone: +880 1700-000000</li>
+        <li>Address: Dhaka, Bangladesh</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="text-center text-xs text-gray-500 mt-8">© 2025 HostelMate — All Rights Reserved.</div>
+</footer>
+
+</body>
+</html>

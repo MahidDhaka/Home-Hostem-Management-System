@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student — HomeHostel</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<header class="header">
+<div class="brand">HomeHostel • Student</div>
+<nav class="nav small"><a href="index.html">Home</a><a href="login.html">Logout</a></nav>
+</header>
+
+
+<div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px">
+<main>
+<div class="card">
+<h3 style="margin:0">My Room</h3>
+<p class="small" id="myRoomInfo">Room: — | Rent: — | Due: —</p>
+<div style="margin-top:10px">
+<button class="cta">Pay Rent</button>
+</div>
+</div>
+
+
+<div class="card" style="margin-top:12px">
+<h3 style="margin:0">Submit Complaint</h3>
+<form id="complaintForm" style="margin-top:8px;display:grid;gap:8px">
+<textarea id="complaintText" rows="4" style="padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03)"></textarea>
+<button class="small">Submit</button>
+</form>
+</div>
+</main>
+
+
+<aside>
+<div class="card">
+<h4 style="margin:0">Notices</h4>
+<div id="noticeListSmall" style="margin-top:8px"></div>
+</div>
+</aside>
+</div>
+
+
+<div class="footer">© 2025 HomeHostel</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
